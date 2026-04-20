@@ -6,14 +6,19 @@
 </head>
 <body>
 <h1>Редактирование пользователя</h1>
-<form action="/users/edit" method="post">
-    <input type="hidden" name="id" th:value="${user.id}"/>
+<form action="/users/edit" method="post" th:object="${user}">
+    <input type="hidden" name="id" th:value="${user.id}" />
+
     <label>Имя:</label>
-    <input type="text" name="name" th:value="${user.name}" required/>
+    <input type="text" th:field="*{name}" />
+    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></span>
     <br/>
+
     <label>Email:</label>
-    <input type="email" name="email" th:value="${user.email}" required/>
+    <input type="text" th:field="*{email}" />
+    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span>
     <br/>
+
     <button type="submit">Обновить</button>
 </form>
 <br/>
